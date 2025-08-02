@@ -1,0 +1,136 @@
+<!-- Direct Dropdown Fix Script - This must be included in all layouts -->
+<script>
+  // Execute immediately
+  (function() {
+    console.log('[DIRECT FIX] Applying direct dropdown fix');
+    
+    // Function to fix all dropdowns on the page
+    function fixDropdowns() {
+      // Find all dropdown toggles
+      const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+      
+      // Remove all existing event listeners by cloning elements
+      dropdownToggles.forEach(function(toggle) {
+        const clone = toggle.cloneNode(true);
+        if (toggle.parentNode) {
+          toggle.parentNode.replaceChild(clone, toggle);
+        }
+      });
+      
+      // Now apply our custom handlers to all dropdown toggles
+      document.querySelectorAll('.dropdown-toggle').forEach(function(toggle) {
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          // Get dropdown parent
+          const dropdown = this.closest('.dropdown');
+          if (!dropdown) return;
+          
+          // Get dropdown menu
+          const menu = dropdown.querySelector('.dropdown-menu');
+          if (!menu) return;
+          
+          // Close all other open dropdowns
+          document.querySelectorAll('.dropdown-menu.show').forEach(function(openMenu) {
+            if (openMenu !== menu) {
+              openMenu.classList.remove('show');
+            }
+          });
+          
+          // Toggle this dropdown
+          const isOpen = menu.classList.contains('show');
+          
+          if (isOpen) {
+            menu.classList.remove('show');
+          } else {
+            // Force correct positioning
+            menu.style.position = 'absolute';
+            menu.style.zIndex = '9999';
+            menu.style.display = 'block';
+            
+            // Determine position (right or left aligned)
+            if (toggle.id === 'profileDropdown' || toggle.id === 'userDropdown' || 
+                toggle.closest('.dropdown').classList.contains('dropdown-profile') ||
+                toggle.querySelector('.fa-user')) {
+              menu.style.left = 'auto';
+              menu.style.right = '0';
+            } else {
+              menu.style.left = '0';
+              menu.style.right = 'auto';
+            }
+            
+            // Show dropdown
+            menu.classList.add('show');
+          }
+        });
+      });
+      
+      // Handle clicks outside dropdowns to close them
+      document.addEventListener('click', function(e) {
+        if (!e.target.matches('.dropdown-toggle') && !e.target.closest('.dropdown-menu')) {
+          document.querySelectorAll('.dropdown-menu.show').forEach(function(menu) {
+            menu.classList.remove('show');
+          });
+        }
+      });
+    }
+    
+    // Apply immediately
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fixDropdowns);
+    } else {
+      fixDropdowns();
+    }
+    
+    // Also run after a short delay to ensure DOM is ready
+    setTimeout(fixDropdowns, 500);
+    
+    // Make function available globally
+    window.fixDropdowns = fixDropdowns;
+  })();
+</script>
+
+<!-- Ensure dropdown styling is correct -->
+<style>
+  /* Critical dropdown styling */
+  .dropdown {
+    position: relative !important;
+  }
+  
+  .dropdown-menu {
+    position: absolute !important;
+    z-index: 9999 !important;
+    background: #fff !important;
+    border: 1px solid rgba(0,0,0,.15) !important;
+    border-radius: 0.25rem !important;
+    padding: 0.5rem 0 !important;
+    margin: 0.125rem 0 0 !important;
+    min-width: 12rem !important;
+  }
+  
+  .dropdown-menu.show {
+    display: block !important;
+  }
+  
+  /* Force proper positioning */
+  .nav-item.dropdown {
+    position: relative !important;
+  }
+  
+  /* Ensure profile dropdown aligns right */
+  #profileDropdown + .dropdown-menu,
+  #userDropdown + .dropdown-menu,
+  .dropdown-profile .dropdown-menu {
+    right: 0 !important;
+    left: auto !important;
+  }
+  
+  /* Ensure quick filters dropdown aligns correctly */
+  #quickFiltersDropdown + .dropdown-menu,
+  #filtersDropdown + .dropdown-menu {
+    left: 0 !important;
+    right: auto !important;
+    min-width: 15rem !important;
+  }
+</style>

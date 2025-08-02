@@ -1,0 +1,11 @@
+<!-- 
+This is a temporary file with the updated code for the "Posted by" section.
+Replace lines 220-222 in show.ejs with this code to add the email display.
+-->
+
+<% if (item.user && item.user.name) { %>
+  <p class="mb-1"><i class="fas fa-user text-primary me-2"></i><strong>Posted by:</strong> <%= item.user.name %></p>
+  <% if (item.user.email) { %>
+    <p class="mb-2 small text-muted ps-4"><%= item.user.email %></p>
+  <% } %>
+<% } %>

@@ -1,0 +1,123 @@
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="mb-3"><i class="fas fa-search-location me-2"></i>Lost & Found</h5>
+          <p class="text-muted mb-4">Helping people reconnect with their lost belongings since 2023. Our mission is to create a trusted community where lost items find their way back home.</p>
+          <div class="social-links">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h5 class="mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/" class="text-muted text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="/items" class="text-muted text-decoration-none">Browse Items</a></li>
+            <li class="mb-2"><a href="/items?type=Lost" class="text-muted text-decoration-none">Lost Items</a></li>
+            <li class="mb-2"><a href="/items?type=Found" class="text-muted text-decoration-none">Found Items</a></li>
+            <li class="mb-2"><a href="/about" class="text-muted text-decoration-none">About Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h5 class="mb-3">Categories</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/items?category=Phone" class="text-muted text-decoration-none">Phones</a></li>
+            <li class="mb-2"><a href="/items?category=Wallet" class="text-muted text-decoration-none">Wallets</a></li>
+            <li class="mb-2"><a href="/items?category=Keys" class="text-muted text-decoration-none">Keys</a></li>
+            <li class="mb-2"><a href="/items?category=ID" class="text-muted text-decoration-none">IDs</a></li>
+            <li class="mb-2"><a href="/items?category=Bag" class="text-muted text-decoration-none">Bags</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <h5 class="mb-3">Contact Us</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2 text-muted"><i class="fas fa-map-marker-alt me-2"></i>Andhra Pradesh, India</li>
+            <li class="mb-2 text-muted"><i class="fas fa-envelope me-2"></i><%= contactEmail %></li>
+            <li class="mb-2 text-muted"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4 bg-secondary opacity-25">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="text-muted mb-md-0">&copy; 2025 Lost & Found. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <ul class="list-inline mb-0">
+            <li class="list-inline-item"><a href="/terms" class="text-muted text-decoration-none small">Terms of Service</a></li>
+            <li class="list-inline-item"><span class="text-muted mx-2">|</span></li>
+            <li class="list-inline-item"><a href="/privacy" class="text-muted text-decoration-none small">Privacy Policy</a></li>
+            <li class="list-inline-item"><span class="text-muted mx-2">|</span></li>
+            <li class="list-inline-item"><a href="/cookies" class="text-muted text-decoration-none small">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Lazy loading for images -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const lazyImages = [].slice.call(document.querySelectorAll("img.lazy"));
+      
+      if ("IntersectionObserver" in window) {
+        let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              let lazyImage = entry.target;
+              lazyImage.src = lazyImage.dataset.src;
+              lazyImage.classList.remove("lazy");
+              lazyImageObserver.unobserve(lazyImage);
+            }
+          });
+        });
+        
+        lazyImages.forEach(function(lazyImage) {
+          lazyImageObserver.observe(lazyImage);
+        });
+      } else {
+        // Fallback for browsers without IntersectionObserver support
+        let active = false;
+        
+        const lazyLoad = function() {
+          if (active === false) {
+            active = true;
+            
+            setTimeout(function() {
+              lazyImages.forEach(function(lazyImage) {
+                if ((lazyImage.getBoundingClientRect().top <= window.innerHeight && lazyImage.getBoundingClientRect().bottom >= 0) && getComputedStyle(lazyImage).display !== "none") {
+                  lazyImage.src = lazyImage.dataset.src;
+                  lazyImage.classList.remove("lazy");
+                  
+                  lazyImages = lazyImages.filter(function(image) {
+                    return image !== lazyImage;
+                  });
+                  
+                  if (lazyImages.length === 0) {
+                    document.removeEventListener("scroll", lazyLoad);
+                    window.removeEventListener("resize", lazyLoad);
+                    window.removeEventListener("orientationchange", lazyLoad);
+                  }
+                }
+              });
+              
+              active = false;
+            }, 200);
+          }
+        };
+        
+        document.addEventListener("scroll", lazyLoad);
+        window.addEventListener("resize", lazyLoad);
+        window.addEventListener("orientationchange", lazyLoad);
+      }
+    });
+  </script>
+</body>
+</html>

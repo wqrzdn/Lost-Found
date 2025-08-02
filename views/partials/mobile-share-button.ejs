@@ -1,0 +1,10 @@
+<!-- Share Button for mobile -->
+<% if (typeof title === 'undefined') { title = 'Lost & Found'; } %>
+<% if (typeof url === 'undefined') { url = ''; } %>
+
+<button 
+  class="btn btn-outline-primary rounded-pill share-button" 
+  data-title="<%= title %>"
+  data-url="<%= url %>">
+  <i class="fas fa-share-alt me-2"></i>Share
+</button> 

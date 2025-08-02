@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title><%= title || 'Lost & Found - Reconnect with your belongings' %></title>
+  <meta name="description" content="<%= description || 'Lost something? Found something? Our platform helps connect people with their lost items quickly and easily.' %>">
+  <meta name="keywords" content="<%= keywords || 'lost and found, lost items, found items, lost belongings, report lost item, find lost item' %>">
+  <meta name="author" content="Lost & Found">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lostndfound.in/">
+  <meta property="og:title" content="<%= title || 'Lost & Found - Reconnect with your belongings' %>">
+  <meta property="og:description" content="<%= description || 'Lost something? Found something? Our platform helps connect people with their lost items quickly and easily.' %>">
+  <meta property="og:image" content="/img/og-image.jpg">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://lostndfound.in/">
+  <meta property="twitter:title" content="<%= title || 'Lost & Found - Reconnect with your belongings' %>">
+  <meta property="twitter:description" content="<%= description || 'Lost something? Found something? Our platform helps connect people with their lost items quickly and easily.' %>">
+  <meta property="twitter:image" content="/img/og-image.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://lostndfound.in/">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/modern-design.css">
+  
+  <style>
+    :root {
+      --bs-primary: #3b82f6;
+      --bs-primary-rgb: 59, 130, 246;
+      --bs-secondary: #6c757d;
+      --bs-danger: #ef4444;
+      --bs-success: #10b981;
+      --bs-info: #3b82f6;
+      --bs-warning: #f59e0b;
+      --bs-light: #f8fafc;
+      --bs-dark: #1e293b;
+      --shadow-sm: 0 2px 5px 0 rgba(0,0,0,0.03);
+      --shadow: 0 4px 6px rgba(0,0,0,0.05);
+      --shadow-md: 0 5px 10px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+      --border-radius: 0.5rem;
+    }
+    
+    /* Fix for circular elements */
+    .rounded-circle {
+      border-radius: 50% !important;
+      aspect-ratio: 1 / 1;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #ffffff;
+      color: #4b5563;
+      line-height: 1.7;
+      letter-spacing: -0.011em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .hero-section {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/img/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      position: relative;
+    }
+    
+    .min-vh-75 {
+      min-height: 75vh;
+    }
+    
+    .navbar {
+      box-shadow: var(--shadow);
+      background: #000000;
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.35rem;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.65rem 1rem;
+      border-radius: 0.375rem;
+    }
+    
+    .btn-primary {
+      background-color: var(--bs-primary);
+      border-color: var(--bs-primary);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      border-radius: var(--border-radius);
+      padding: 0.5rem 1.25rem;
+      font-weight: 500;
+    }
+    
+    .btn-primary:hover {
+      background-color: #2563eb !important;
+      border-color: #2563eb !important;
+    }
+    
+    .feature-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .category-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+    
+    /* Enhanced Circle Icons */
+    .circle-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem auto;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .circle-icon-lg {
+      width: 120px;
+      height: 120px;
+    }
+    
+    .circle-icon::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .circle-icon:hover::before {
+      opacity: 1;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+    }
+    
+    .circle-icon-primary {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.2) 100%);
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      color: #3b82f6;
+    }
+    
+    .circle-icon-primary::before {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.3) 100%);
+    }
+    
+    .circle-icon-primary:hover {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.3) 100%);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+      transform: translateY(-5px);
+    }
+    
+    .circle-icon i {
+      font-size: 2.5rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .circle-icon:hover i {
+      transform: scale(1.1);
+    }
+    
+    /* Number indicators for steps */
+    .step-number {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #3b82f6;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.5);
+    }
+    
+    /* Ensure responsive design */
+    @media (max-width: 768px) {
+      .hero-section {
+        text-align: center;
+      }
+      
+      .display-4 {
+        font-size: 2.5rem;
+      }
+      
+      .min-vh-75 {
+        min-height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero-section position-relative">
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+    <div class="container position-relative z-3 py-5">
+      <div class="row min-vh-75 align-items-center py-5">
+        <div class="col-lg-6 text-white">
+          <h1 class="display-4 fw-bold mb-4">Reconnect with your lost belongings</h1>
+          <p class="lead mb-4">Our platform connects people who have lost items with those who have found them. Simple, secure, and effective.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="/auth/register" class="btn btn-primary btn-lg px-4 py-2">
+              <i class="fas fa-user-plus me-2"></i>Sign Up Now
+            </a>
+            <a href="/auth/login" class="btn btn-outline-light btn-lg px-4 py-2">
+              <i class="fas fa-sign-in-alt me-2"></i>Log In
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block text-center">
+          <img src="/img/hero-illustration.svg" alt="Lost and Found Illustration" class="img-fluid hero-image" loading="lazy" style="max-height: 400px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">How It Works</h2>
+        <p class="lead text-muted">Simple steps to reconnect with your belongings</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body text-center p-4">
+              <div class="circle-icon circle-icon-primary position-relative">
+                <span class="step-number">1</span>
+                <i class="fas fa-upload"></i>
+              </div>
+              <h3 class="h4 mb-3">Post Your Item</h3>
+              <p class="text-muted">Whether you've lost something or found an item, easily create a listing with photos and details.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body text-center p-4">
+              <div class="circle-icon circle-icon-primary position-relative">
+                <span class="step-number">2</span>
+                <i class="fas fa-bell"></i>
+              </div>
+              <h3 class="h4 mb-3">Smart Matching</h3>
+              <p class="text-muted">Our system automatically notifies you when an item matching your report is found.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body text-center p-4">
+              <div class="circle-icon circle-icon-primary position-relative">
+                <span class="step-number">3</span>
+                <i class="fas fa-handshake"></i>
+              </div>
+              <h3 class="h4 mb-3">Connect & Recover</h3>
+              <p class="text-muted">Safely connect with the finder or owner and arrange to recover your belongings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+   <!-- Special Features Section - Redesigned -->
+   <section class="special-features-section py-5 bg-white">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="pe-lg-5">
+            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3 d-inline-flex align-items-center">
+              <i class="fas fa-star me-2"></i> Special Feature
+            </span>
+            <h2 class="fw-bold mb-4 display-5">Campus Lost & Found Network</h2>
+            <p class="lead text-muted mb-4">Our dedicated campus solution helps students and staff quickly recover lost items within educational institutions.</p>
+            
+            <div class="d-flex mb-4">
+              <div class="me-4">
+                <div class="icon-square bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-3">
+                  <i class="fas fa-map-marked-alt fs-2"></i>
+                </div>
+                <h4 class="h5">Campus Zones</h4>
+                <p class="small text-muted">Pinpoint locations with building and room-level precision</p>
+              </div>
+              <div>
+                <div class="icon-square bg-success bg-opacity-10 text-success rounded-3 p-3 mb-3">
+                  <i class="fas fa-bullhorn fs-2"></i>
+                </div>
+                <h4 class="h5">Community Alerts</h4>
+                <p class="small text-muted">Automated notifications to relevant campus groups</p>
+              </div>
+            </div>
+            
+            <div class="d-flex">
+              <div class="me-4">
+                <div class="icon-square bg-info bg-opacity-10 text-info rounded-3 p-3 mb-3">
+                  <i class="fas fa-shield-alt fs-2"></i>
+                </div>
+                <h4 class="h5">Security Integration</h4>
+                <p class="small text-muted">Direct connection with campus security offices</p>
+              </div>
+              <div>
+                <div class="icon-square bg-warning bg-opacity-10 text-warning rounded-3 p-3 mb-3">
+                  <i class="fas fa-id-card fs-2"></i>
+                </div>
+                <h4 class="h5">Student Verification</h4>
+                <p class="small text-muted">Secure ID validation for item recovery</p>
+              </div>
+            </div>
+            
+            <div class="mt-4 pt-3">
+              <a href="/campus" class="btn btn-primary px-4 me-3">
+                <i class="fas fa-graduation-cap me-2"></i> Campus Portal
+              </a>
+              <a href="/how-it-works" class="btn btn-outline-primary px-4">
+                <i class="fas fa-play-circle me-2"></i> See How It Works
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="rounded-4 overflow-hidden shadow-lg">
+              <img src="https://imgs.search.brave.com/sPWRuwQWEF9AFAI6m1XnXa7tT1gfQnaxv9eCIiZwpac/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9hbGxl/Z2lhbmNlLWVkdWNh/cmUuaW4vc3RvcmFn/ZS91cGxvYWRzL2Nv/bGxlZ2VzLzE1OTQx/ODg4MjE4LmpwZw" 
+                   alt="Campus Lost & Found" 
+                   class="img-fluid" 
+                   loading="lazy">
+            </div>
+            <div class="position-absolute bottom-0 start-0 p-4 bg-white rounded-top-end-4 shadow-sm">
+              <div class="d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                  <i class="fas fa-check text-primary"></i>
+                </div>
+                <div>
+                  <h5 class="mb-0">Trusted by 50+ Campuses</h5>
+                  <p class="small text-muted mb-0">Including universities and colleges nationwide</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Smart Matching System Section -->
+  <section class="smart-matching-section py-5 bg-light">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+          <img src="https://imgs.search.brave.com/GcrmqZxqo6arvvtwSeMJt37mGHr16HVgyqMdAjaasL4/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9uaW95/YXRlY2guY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDIyLzA1/LzAwMy1uZXR3b3Jr/LnBuZw" alt="Smart Matching System" class="img-fluid rounded shadow-lg" loading="lazy" style="max-height: 400px; object-fit: cover; width: 100%;">
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <div class="smart-matching-content pe-lg-4">
+            <span class="badge bg-success mb-3">Advanced Technology</span>
+            <h2 class="fw-bold mb-4">Smart Item Matching</h2>
+            <p class="lead mb-4">Our intelligent system automatically matches lost and found items, saving you time and increasing your chances of recovery.</p>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body p-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <div class="circle-icon circle-icon-sm bg-success bg-opacity-10 text-success me-3">
+                        <i class="fas fa-map-marker-alt"></i>
+                      </div>
+                      <h4 class="h6 mb-0">Location Matching</h4>
+                    </div>
+                    <p class="small text-muted mb-0">Matches items based on where they were lost or found</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body p-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <div class="circle-icon circle-icon-sm bg-success bg-opacity-10 text-success me-3">
+                        <i class="fas fa-tags"></i>
+                      </div>
+                      <h4 class="h6 mb-0">Category Analysis</h4>
+                    </div>
+                    <p class="small text-muted mb-0">Identifies items based on category and attributes</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body p-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <div class="circle-icon circle-icon-sm bg-success bg-opacity-10 text-success me-3">
+                        <i class="fas fa-clock"></i>
+                      </div>
+                      <h4 class="h6 mb-0">Time Correlation</h4>
+                    </div>
+                    <p class="small text-muted mb-0">Correlates when items were lost and found</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body p-3">
+                    <div class="d-flex align-items-center mb-2">
+                      <div class="circle-icon circle-icon-sm bg-success bg-opacity-10 text-success me-3">
+                        <i class="fas fa-bell"></i>
+                      </div>
+                      <h4 class="h6 mb-0">Instant Alerts</h4>
+                    </div>
+                    <p class="small text-muted mb-0">Sends notifications when potential matches are found</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section py-5">
+    <div class="container py-5">
+      <div class="row text-center">
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h2 class="display-4 fw-bold text-primary mb-2">500+</h2>
+          <p class="lead text-muted">Items Recovered</p>
+        </div>
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h2 class="display-4 fw-bold text-primary mb-2">1,200+</h2>
+          <p class="lead text-muted">Active Users</p>
+        </div>
+        <div class="col-md-4">
+          <h2 class="display-4 fw-bold text-primary mb-2">98%</h2>
+          <p class="lead text-muted">Satisfaction Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section py-5 bg-light">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Popular Categories</h2>
+        <p class="lead text-muted">Browse the most common types of items</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/items?category=Phone" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm text-center category-card">
+              <div class="card-body p-4">
+                <i class="fas fa-mobile-alt fa-2x text-primary mb-3"></i>
+                <h5 class="mb-0">Phones</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/items?category=Wallet" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm text-center category-card">
+              <div class="card-body p-4">
+                <i class="fas fa-wallet fa-2x text-primary mb-3"></i>
+                <h5 class="mb-0">Wallets</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/items?category=Keys" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm text-center category-card">
+              <div class="card-body p-4">
+                <i class="fas fa-key fa-2x text-primary mb-3"></i>
+                <h5 class="mb-0">Keys</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/items?category=ID" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm text-center category-card">
+              <div class="card-body p-4">
+                <i class="fas fa-id-card fa-2x text-primary mb-3"></i>
+                <h5 class="mb-0">IDs</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/items?category=Bag" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm text-center category-card">
+              <div class="card-body p-4">
+                <i class="fas fa-briefcase fa-2x text-primary mb-3"></i>
+                <h5 class="mb-0">Bags</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/items?category=Jewelry" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm text-center category-card">
+              <div class="card-body p-4">
+                <i class="fas fa-gem fa-2x text-primary mb-3"></i>
+                <h5 class="mb-0">Jewelry</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section py-5">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">What Our Users Say</h2>
+        <p class="lead text-muted">Success stories from our community</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-4">
+                <div class="avatar circle-icon circle-icon-md bg-success text-white me-3">
+                  <span class="fw-bold">BW</span>
+                </div>
+                <div>
+                  <h5 class="mb-0">Bruce Wayne</h5>
+                  <p class="text-muted small mb-0">Lost a wallet</p>
+                </div>
+              </div>
+              <p class="mb-0">"I lost my wallet on the subway and thought it was gone forever. Posted it here and someone found it the next day! All my cards and ID were intact. Amazing service!"</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-4">
+                <div class="avatar circle-icon circle-icon-md bg-success text-white me-3">
+                  <span class="fw-bold">EW</span>
+                </div>
+                <div>
+                  <h5 class="mb-0">Emma Watson</h5>
+                  <p class="text-muted small mb-0">Found a phone</p>
+                </div>
+              </div>
+              <p class="mb-0">"Found a phone at the park and wanted to return it to its owner. Posted it here and was able to connect with the owner within hours. They were so grateful!"</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-4">
+                <div class="avatar circle-icon circle-icon-md bg-info text-white me-3">
+                  <span class="fw-bold">PP</span>
+                </div>
+                <div>
+                  <h5 class="mb-0">Peter Parker</h5>
+                  <p class="text-muted small mb-0">Lost keys</p>
+                </div>
+              </div>
+              <p class="mb-0">"Lost my keys at a concert and was panicking. Someone found them and posted them here. The platform made it easy to connect and arrange a pickup. Saved me so much hassle!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section py-5 bg-primary text-white">
+    <div class="container py-5 text-center">
+      <h2 class="fw-bold mb-4 custom-hero-subheading">Ready to find what you've lost?</h2>
+
+      <p class="lead mb-4">Join thousands of users who have successfully reconnected with their belongings.</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="/auth/register" class="btn btn-light btn-lg px-4 py-2 text-primary">
+          <i class="fas fa-user-plus me-2"></i>Sign Up Now
+        </a>
+        <a href="/items" class="btn btn-outline-light btn-lg px-4 py-2">
+          <i class="fas fa-search me-2"></i>Browse Items
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <h5 class="text-uppercase mb-4">Lost & Found</h5>
+          <p>Helping people reconnect with their lost belongings since 2025.</p>
+          <div class="social-links mt-4">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase mb-4">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="/items" class="text-white text-decoration-none">Browse Items</a></li>
+            <li class="mb-2"><a href="/about" class="text-white text-decoration-none">About Us</a></li>
+            <li class="mb-2"><a href="/contact" class="text-white text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase mb-4">Help</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/faq" class="text-white text-decoration-none">FAQ</a></li>
+            <li class="mb-2"><a href="/privacy" class="text-white text-decoration-none">Privacy Policy</a></li>
+            <li class="mb-2"><a href="/terms" class="text-white text-decoration-none">Terms of Service</a></li>
+            <li class="mb-2"><a href="/safety" class="text-white text-decoration-none">Safety Tips</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5 class="text-uppercase mb-4">Newsletter</h5>
+          <p>Subscribe to our newsletter for updates and tips.</p>
+          <form class="mb-3">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Your email" aria-label="Your email">
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2025 Lost & Found. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0">Made with <i class="fas fa-heart text-danger"></i> in India</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

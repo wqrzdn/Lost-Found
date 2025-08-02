@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- EMERGENCY DROPDOWN FIX - DO NOT REMOVE -->
+  <script src="/js/fix-dropdowns.js"></script>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Lost & Found - Connect with people who found your lost items or report found items in India. Quick, easy, and free service to reunite people with their belongings.">
+  <meta name="keywords" content="lost item, found phone, return bag, lost and found india, report lost item, found item, lost property, found property, lost wallet india, lost documents">
+  <meta name="author" content="Lost & Found">
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="canonical" href="https://lostndfound.in<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  
+  <!-- Apple specific meta tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lost & Found">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<%= typeof fullUrl !== 'undefined' ? fullUrl : 'https://lostndfound.in/' %>">
+  <meta property="og:title" content="<%= typeof title !== 'undefined' ? title + ' - Lost & Found India' : 'Lost & Found India - Connect People with Lost Items' %>">
+  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'Connect with people who found your lost items or report found items in India. Quick, easy, and free service to reunite people with their belongings.' %>">
+  <meta property="og:image" content="<%= typeof metaImage !== 'undefined' ? metaImage : '/images/og-image.jpg' %>">
+  <meta property="og:locale" content="en_IN">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="<%= typeof fullUrl !== 'undefined' ? fullUrl : 'https://lostndfound.in/' %>">
+  <meta property="twitter:title" content="<%= typeof title !== 'undefined' ? title + ' - Lost & Found India' : 'Lost & Found India - Connect People with Lost Items' %>">
+  <meta property="twitter:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'Connect with people who found your lost items or report found items in India. Quick, easy, and free service to reunite people with their belongings.' %>">
+  <meta property="twitter:image" content="<%= typeof metaImage !== 'undefined' ? metaImage : '/images/og-image.jpg' %>">
+  
+  <title><%= typeof title !== 'undefined' ? title + ' - Lost & Found India' : 'Lost & Found India - Report Lost Items or Found Items | lostndfound.in' %></title>
+  
+  <!-- PWA assets -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/modern-design.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/mobile-app.css">
+  <link rel="stylesheet" href="/css/circle-elements.css">
+  <link rel="stylesheet" href="/css/mobile-enhancements.css">
+  <link rel="stylesheet" href="/css/enhanced-mobile.css">
+  <!-- Critical Dropdown Fixes CSS (DO NOT REMOVE) -->
+  <link rel="stylesheet" href="/css/dropdown-fix.css">
+  <style>
+    :root {
+      --bs-primary: #3b82f6;
+      --bs-primary-rgb: 59, 130, 246;
+      --safe-area-inset-top: env(safe-area-inset-top);
+      --safe-area-inset-bottom: env(safe-area-inset-bottom);
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      padding-bottom: calc(56px + var(--safe-area-inset-bottom));
+      padding-top: calc(56px + var(--safe-area-inset-top));
+      min-height: 100vh;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    
+    .navbar {
+      box-shadow: 0 1px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1030;
+      padding-top: var(--safe-area-inset-top);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    
+    .dropdown-item {
+      font-size: 0.9rem;
+      padding: 0.5rem 1.5rem;
+    }
+    
+    .btn-primary {
+      background-color: var(--bs-primary);
+      border-color: var(--bs-primary);
+    }
+    
+    .btn-primary:hover {
+      background-color: #2563eb;
+      border-color: #2563eb;
+    }
+    
+    .btn-outline-primary {
+      border-color: var(--bs-primary);
+      color: var(--bs-primary);
+    }
+    
+    .btn-outline-primary:hover {
+      background-color: var(--bs-primary);
+      border-color: var(--bs-primary);
+    }
+    
+    footer {
+      font-size: 0.9rem;
+    }
+    
+    /* Remove animation for navbar links */
+    .nav-link {
+      position: relative;
+    }
+    
+    /* Authentication buttons styling */
+    .auth-buttons .nav-link {
+      margin: 0 5px;
+      border-radius: 4px;
+    }
+
+    .auth-buttons .login-btn {
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .auth-buttons .signup-btn {
+      background-color: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Mobile Navigation Bar */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      padding-bottom: var(--safe-area-inset-bottom);
+      z-index: 1030;
+    }
+    
+    .mobile-nav-item {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      color: #6c757d;
+      text-decoration: none;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .mobile-nav-item.active {
+      color: var(--bs-primary);
+    }
+    
+    .mobile-nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    
+    /* Offline banner */
+    .offline-banner {
+      background-color: #dc3545;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      z-index: 1040;
+      font-size: 0.9rem;
+    }
+    
+    /* Hide the desktop navbar and footer on mobile */
+    @media (max-width: 991.98px) {
+      .desktop-only {
+        display: none !important;
+      }
+    }
+    
+    /* Hide the mobile navigation on larger screens */
+    @media (min-width: 992px) {
+      .mobile-only {
+        display: none !important;
+      }
+      
+      body {
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body class="mobile-optimized with-bottom-nav">
+  <%- include('partials/inline-dropdown-fix') %>
+  <!-- Navigation Bar (Desktop) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top desktop-only">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <i class="fas fa-search-location me-2"></i>
+        Lost<span class="text-white-50">&</span>Found
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <% if (typeof user !== 'undefined' && user) { %>
+          <!-- Navigation items only shown to logged-in users -->
+          <li class="nav-item">
+            <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/items"><i class="fas fa-list me-1"></i> Browse Items</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/items/new"><i class="fas fa-plus me-1"></i> Post Item</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-filter me-1"></i> Quick Filters
+            </a>
+            <ul class="dropdown-menu shadow border-0">
+              <li><h6 class="dropdown-header">Status</h6></li>
+              <li><a class="dropdown-item" href="/items?type=Lost"><i class="fas fa-search text-danger me-2"></i> Lost Items</a></li>
+              <li><a class="dropdown-item" href="/items?type=Found"><i class="fas fa-hand-holding-heart text-success me-2"></i> Found Items</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header">Categories</h6></li>
+              <li><a class="dropdown-item" href="/items?category=Phone"><i class="fas fa-mobile-alt me-2"></i> Phones</a></li>
+              <li><a class="dropdown-item" href="/items?category=Wallet"><i class="fas fa-wallet me-2"></i> Wallets</a></li>
+              <li><a class="dropdown-item" href="/items?category=Keys"><i class="fas fa-key me-2"></i> Keys</a></li>
+              <li><a class="dropdown-item" href="/items?category=ID"><i class="fas fa-id-card me-2"></i> IDs</a></li>
+              <li><a class="dropdown-item" href="/items?category=Bag"><i class="fas fa-briefcase me-2"></i> Bags</a></li>
+              <li><a class="dropdown-item" href="/items?category=School/College"><i class="fas fa-graduation-cap text-info me-2"></i> School/College Items</a></li>
+            </ul>
+          </li>
+          <% } %>
+
+          <div class="auth-buttons d-flex flex-md-row flex-column">
+            <% if (typeof user !== 'undefined' && user) { %>
+              <% if (user.role === 'admin') { %>
+              <li class="nav-item">
+                <a class="nav-link btn btn-outline-light px-3 py-1 mx-md-1 my-md-0 my-1" href="/admin/dashboard"><i class="fas fa-user-shield me-1"></i> Admin</a>
+              </li>
+              <% } %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <% 
+                    // Generate MD5 hash of email for Gravatar
+                    const crypto = require('crypto');
+                    const emailHash = user.email ? crypto.createHash('md5').update(user.email.toLowerCase().trim()).digest('hex') : '';
+                    const gravatarUrl = `https://www.gravatar.com/avatar/${emailHash}?s=24&d=identicon`;
+                  %>
+                  <img src="<%= gravatarUrl %>" alt="" class="rounded-circle me-1" style="width: 24px; height: 24px;">
+                  <%= user.name %>
+                </a>
+                <ul class="dropdown-menu shadow border-0">
+                  <% if (user.role !== 'admin') { %>
+                  <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i> My Profile</a></li>
+                  <li><a class="dropdown-item" href="/items/my-items"><i class="fas fa-list-alt me-2"></i> My Items</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <% } %>
+                  <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                </ul>
+              </li>
+            <% } else { %>
+              <li class="nav-item w-100 w-md-auto">
+                <a class="nav-link login-btn px-3 py-1 my-md-0 my-1" href="/auth/login"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+              </li>
+              <li class="nav-item w-100 w-md-auto">
+                <a class="nav-link signup-btn px-3 py-1 my-md-0 my-1" href="/auth/register"><i class="fas fa-user-plus me-1"></i> Sign Up</a>
+              </li>
+            <% } %>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Navigation Bar (Bottom) -->
+  <div class="mobile-nav mobile-only">
+    <a href="/" class="mobile-nav-item <%= (locals.activePage === 'home') ? 'active' : '' %>">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="/items" class="mobile-nav-item <%= (locals.activePage === 'browse') ? 'active' : '' %>">
+      <i class="fas fa-search"></i>
+      <span>Browse</span>
+    </a>
+    <a href="/items/new" class="mobile-nav-item <%= (locals.activePage === 'post') ? 'active' : '' %>">
+      <i class="fas fa-plus-circle"></i>
+      <span>Post</span>
+    </a>
+    <% if (typeof user !== 'undefined' && user) { %>
+      <a href="/items/my-items" class="mobile-nav-item <%= (locals.activePage === 'my-items') ? 'active' : '' %>">
+        <i class="fas fa-list-alt"></i>
+        <span>My Items</span>
+      </a>
+      <a href="/profile" class="mobile-nav-item <%= (locals.activePage === 'profile') ? 'active' : '' %>">
+        <% 
+          // Generate MD5 hash of email for Gravatar (if not already defined)
+          if (typeof emailHash === 'undefined') {
+            const crypto = require('crypto');
+            const emailHash = user.email ? crypto.createHash('md5').update(user.email.toLowerCase().trim()).digest('hex') : '';
+            const gravatarUrl = `https://www.gravatar.com/avatar/${emailHash}?s=24&d=identicon`;
+          }
+        %>
+        <div class="position-relative" style="width: 24px; height: 24px;">
+          <img src="<%= gravatarUrl %>" alt="" class="rounded-circle" style="width: 24px; height: 24px;">
+        </div>
+        <span>Profile</span>
+      </a>
+    <% } else { %>
+      <a href="/auth/login" class="mobile-nav-item <%= (locals.activePage === 'login') ? 'active' : '' %>">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Login</span>
+      </a>
+      <a href="/auth/register" class="mobile-nav-item <%= (locals.activePage === 'register') ? 'active' : '' %>">
+        <i class="fas fa-user-plus"></i>
+        <span>Register</span>
+      </a>
+    <% } %>
+  </div>
+
+  <!-- Mobile Header Bar - Only shows on mobile -->
+  <div class="mobile-header mobile-only">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <h1 class="mobile-title">
+          <% if (locals.pageTitle) { %>
+            <%= pageTitle %>
+          <% } else { %>
+            Lost & Found
+          <% } %>
+        </h1>
+        <div class="mobile-actions">
+          <% if (locals.showSearch) { %>
+            <button type="button" class="btn btn-link text-dark" id="mobileSearchToggle">
+              <i class="fas fa-search"></i>
+            </button>
+          <% } %>
+          <% if (locals.showFilter) { %>
+            <button type="button" class="btn btn-link text-dark" data-bs-toggle="offcanvas" data-bs-target="#filtersOffcanvas">
+              <i class="fas fa-filter"></i>
+            </button>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container my-3 my-md-4">
+    <%- body %>
+  </div>
+
+  <!-- Footer (Hidden on mobile) -->
+  <footer class="bg-white border-top mt-5 py-4 desktop-only">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+          <a class="navbar-brand text-primary d-inline-flex align-items-center" href="/">
+            <i class="fas fa-search-location me-2"></i>
+            <span class="fw-bold">Lost<span class="text-primary opacity-50">&</span>Found</span>
+          </a>
+          <span class="ms-md-3 d-block d-md-inline-block mt-2 mt-md-0 text-muted">&copy; 2023 All Rights Reserved</span>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+          <a href="#" class="text-decoration-none text-muted d-inline-block mx-2">Terms</a>
+          <a href="#" class="text-decoration-none text-muted d-inline-block mx-2">Privacy</a>
+          <a href="#" class="text-decoration-none text-muted d-inline-block mx-2">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App install notification template for PWA -->
+  <div id="pwa-install-notification" class="pwa-install-notification" style="display: none;">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <strong>Get the Lost & Found App</strong>
+          <p class="mb-0 small">Install on your device for a better experience</p>
+        </div>
+        <div>
+          <button id="pwa-install-button" class="btn btn-light btn-sm me-2">Install</button>
+          <button id="pwa-dismiss-button" class="btn btn-link text-light btn-sm p-0">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRITICAL: Universal Dropdown Fix - DO NOT REMOVE -->
+  <script src="/js/universal-dropdown-fix.js"></script>
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JavaScript -->
+  <script src="/js/main.js"></script>
+  <script src="/js/mobile.js"></script>
+  <script src="/js/pwa.js"></script>
+  <!-- Dropdown fix script (high priority) -->
+  <script src="/js/dropdown-fix.js"></script>
+  <script>
+    // Update active page in mobile navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get current page path
+      const currentPath = window.location.pathname;
+      
+      // Set active mobile navigation item
+      const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+      mobileNavItems.forEach(item => {
+        if (item.getAttribute('href') === currentPath) {
+          item.classList.add('active');
+        } else if (currentPath.includes('/items') && item.getAttribute('href') === '/items' && !currentPath.includes('/new')) {
+          item.classList.add('active');
+        }
+      });
+      
+      // Mobile search toggle
+      const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+      if (mobileSearchToggle) {
+        const mobileSearchForm = document.getElementById('mobileSearchForm');
+        mobileSearchToggle.addEventListener('click', function() {
+          if (mobileSearchForm) {
+            mobileSearchForm.classList.toggle('show');
+            if (mobileSearchForm.classList.contains('show')) {
+              mobileSearchForm.querySelector('input').focus();
+            }
+          }
+        });
+      }
+      
+      // Collapse navbar when any menu item is clicked on mobile
+      const menuToggle = document.getElementById('navbarNav');
+      if (menuToggle) {
+        const bsCollapse = new bootstrap.Collapse(menuToggle, {toggle: false});
+        
+        // Close menu when any nav link is clicked
+        const allNavLinks = document.querySelectorAll('.navbar-nav .nav-link:not(.dropdown-toggle)');
+        allNavLinks.forEach(function(link) {
+          link.addEventListener('click', function() {
+            if (window.innerWidth < 992 && menuToggle.classList.contains('show')) {
+              bsCollapse.toggle();
+            }
+          });
+        });
+        
+        // Close menu when any dropdown item is clicked
+        const dropdownItems = document.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(function(item) {
+          item.addEventListener('click', function() {
+            if (window.innerWidth < 992 && menuToggle.classList.contains('show')) {
+              bsCollapse.toggle();
+            }
+          });
+        });
+        
+        // Also handle specific nav menu buttons like login/signup
+        const authButtons = document.querySelectorAll('.auth-buttons .nav-link');
+        authButtons.forEach(function(button) {
+          button.addEventListener('click', function() {
+            if (window.innerWidth < 992 && menuToggle.classList.contains('show')) {
+              bsCollapse.toggle();
+            }
+          });
+        });
+      }
+      
+      // Add iOS-specific classes if needed
+      if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) {
+        document.body.classList.add('ios-device');
+      }
+    });
+  </script>
+  <!-- Mobile Optimization Scripts -->
+  <script src="/js/mobile-optimization.js"></script>
+  <script src="/js/mobile-navigation.js"></script>
+</body>
+</html>

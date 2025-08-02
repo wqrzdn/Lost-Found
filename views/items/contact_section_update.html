@@ -1,0 +1,42 @@
+<!-- Replace the existing contact information section in show.ejs with this updated version -->
+<div class="col-12 order-md-3 order-3 d-md-none">
+  <div class="mt-2">
+    <h5 class="mb-3"><i class="fas fa-user text-primary me-2"></i>Contact Information</h5>
+    <div class="bg-light p-3 rounded-3">
+      <% if (item.contact) { %>
+        <p class="mb-2"><i class="fas fa-envelope text-primary me-2"></i><strong>Contact:</strong> <%= item.contact %></p>
+        
+        <% if (item.user) { %>
+          <div class="d-flex align-items-center mb-2">
+            <% 
+              // Generate MD5 hash of email for Gravatar
+              const crypto = require('crypto');
+              const emailHash = item.user.email ? crypto.createHash('md5').update(item.user.email.toLowerCase().trim()).digest('hex') : '';
+              const gravatarUrl = `https://www.gravatar.com/avatar/${emailHash}?s=40&d=identicon`;
+            %>
+            <img src="<%= gravatarUrl %>" alt="User avatar" class="rounded-circle me-2" style="width: 32px; height: 32px;">
+            <div>
+              <p class="mb-0"><strong>Posted by:</strong> <%= item.user.name || 'User' %></p>
+              <p class="mb-0 small text-muted"><%= item.user.email %></p>
+            </div>
+          </div>
+        <% } %>
+        
+        <% if (item.uploadedAt) { %>
+          <p class="text-muted mb-0 small">
+            <i class="fas fa-clock me-1"></i> Posted on <%= moment(item.uploadedAt).format('MMM D, YYYY [at] h:mm A') %>
+          </p>
+        <% } else if (item.createdAt) { %>
+          <p class="text-muted mb-0 small">
+            <i class="fas fa-clock me-1"></i> Posted on <%= new Date(item.createdAt).toLocaleDateString() %>
+          </p>
+        <% } %>
+      <% } else { %>
+        <div class="text-center py-2">
+          <i class="fas fa-user-slash text-muted fa-2x mb-2"></i>
+          <p class="mb-0 text-muted">No contact information provided.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

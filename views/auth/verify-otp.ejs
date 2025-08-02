@@ -1,0 +1,243 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-sm-12">
+      <div class="card auth-card border-0">
+        <div class="card-body p-4 p-md-5 position-relative">
+          <div class="auth-background"></div>
+          <div class="text-center mb-4">
+            <div class="auth-icon-container mx-auto mb-4">
+              <i class="fas fa-shield-alt text-primary fa-2x"></i>
+            </div>
+            <h2 class="font-weight-bold mb-2">Verify Your Email</h2>
+            <p class="text-muted">We've sent a verification code to your email</p>
+          </div>
+          
+          <% if (locals.success) { %>
+            <div class="alert alert-success animate__animated animate__fadeIn">
+              <%= success %>
+            </div>
+          <% } %>
+          
+          <% if (locals.error) { %>
+            <div class="alert alert-danger animate__animated animate__fadeIn">
+              <%= error %>
+            </div>
+          <% } %>
+          
+          <form action="/auth/verify-otp" method="POST">
+            <input type="hidden" name="email" value="<%= email %>">
+            <input type="hidden" name="purpose" value="<%= purpose %>">
+            <% if (locals.redirectTo) { %>
+              <input type="hidden" name="redirectTo" value="<%= redirectTo %>">
+            <% } %>
+            
+            <div class="mb-4">
+              <label for="otp" class="form-label">Verification Code</label>
+              <div class="otp-input-container d-flex justify-content-between">
+                <input type="text" class="form-control otp-input" name="otp" id="otp" maxlength="6" placeholder="Enter 6-digit code" required autocomplete="off" pattern="[0-9]{6}" inputmode="numeric">
+              </div>
+              <div class="form-text mt-2">
+                <i class="fas fa-info-circle me-1"></i> 
+                Enter the 6-digit code sent to <strong><%= email %></strong>
+              </div>
+            </div>
+            
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary btn-lg auth-submit-btn">
+                <i class="fas fa-check-circle me-2"></i> Verify Email
+              </button>
+            </div>
+            
+            <div class="mt-4 text-center">
+              <p class="mb-0">Didn't receive the code? <button type="button" id="resendOtp" class="btn btn-link p-0 text-decoration-none fw-medium">Resend Code</button></p>
+              <div id="resendTimer" class="small text-muted mt-1">You can resend in <span id="countdown">60</span> seconds</div>
+            </div>
+          </form>
+          
+          <div class="mt-4 text-center">
+            <a href="/auth/login" class="text-decoration-none text-muted small">
+              <i class="fas fa-arrow-left me-1"></i> Back to Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .auth-card {
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -5px rgba(0,0,0,0.04);
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .auth-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    opacity: 0.03;
+    z-index: 0;
+  }
+  
+  .auth-icon-container {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(59, 130, 246, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  
+  .otp-input-container {
+    margin-bottom: 1rem;
+  }
+  
+  .otp-input {
+    font-size: 1.25rem;
+    text-align: center;
+    letter-spacing: 0.5rem;
+    font-weight: 500;
+  }
+  
+  .auth-submit-btn {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .auth-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  
+  @media (max-width: 768px) {
+    .auth-card {
+      margin: 0 1rem;
+    }
+    
+    .card-body {
+      padding: 1.5rem !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const resendBtn = document.getElementById('resendOtp');
+    const countdownEl = document.getElementById('countdown');
+    const resendTimer = document.getElementById('resendTimer');
+    let countdown = 60;
+    let timer;
+    
+    // Disable resend button initially
+    resendBtn.disabled = true;
+    
+    // Start countdown
+    timer = setInterval(function() {
+      countdown--;
+      countdownEl.textContent = countdown;
+      
+      if (countdown <= 0) {
+        clearInterval(timer);
+        resendBtn.disabled = false;
+        resendTimer.style.display = 'none';
+      }
+    }, 1000);
+    
+    // Resend OTP
+    resendBtn.addEventListener('click', function() {
+      const email = document.querySelector('input[name="email"]').value;
+      const purpose = document.querySelector('input[name="purpose"]').value;
+      
+      // Disable button and show loading state
+      resendBtn.disabled = true;
+      resendBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Sending...';
+      
+      // Send AJAX request to resend OTP
+      fetch('/auth/resend-otp', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, purpose })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Show success message
+          const successAlert = document.createElement('div');
+          successAlert.className = 'alert alert-success animate__animated animate__fadeIn mt-3';
+          successAlert.textContent = data.message || 'Verification code resent successfully!';
+          
+          // Insert before the form
+          const form = document.querySelector('form');
+          form.parentNode.insertBefore(successAlert, form);
+          
+          // Reset countdown
+          countdown = 60;
+          countdownEl.textContent = countdown;
+          resendTimer.style.display = 'block';
+          
+          // Start countdown again
+          timer = setInterval(function() {
+            countdown--;
+            countdownEl.textContent = countdown;
+            
+            if (countdown <= 0) {
+              clearInterval(timer);
+              resendBtn.disabled = false;
+              resendTimer.style.display = 'none';
+            }
+          }, 1000);
+        } else {
+          // Show error message
+          const errorAlert = document.createElement('div');
+          errorAlert.className = 'alert alert-danger animate__animated animate__fadeIn mt-3';
+          errorAlert.textContent = data.message || 'Failed to resend verification code. Please try again.';
+          
+          // Insert before the form
+          const form = document.querySelector('form');
+          form.parentNode.insertBefore(errorAlert, form);
+          
+          // Enable resend button
+          resendBtn.disabled = false;
+        }
+        
+        // Reset button text
+        resendBtn.innerHTML = 'Resend Code';
+        
+        // Remove alert after 5 seconds
+        setTimeout(() => {
+          const alerts = document.querySelectorAll('.alert');
+          alerts.forEach(alert => {
+            alert.remove();
+          });
+        }, 5000);
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        
+        // Show error message
+        const errorAlert = document.createElement('div');
+        errorAlert.className = 'alert alert-danger animate__animated animate__fadeIn mt-3';
+        errorAlert.textContent = 'An error occurred. Please try again.';
+        
+        // Insert before the form
+        const form = document.querySelector('form');
+        form.parentNode.insertBefore(errorAlert, form);
+        
+        // Enable resend button
+        resendBtn.disabled = false;
+        resendBtn.innerHTML = 'Resend Code';
+      });
+    });
+  });
+</script>
