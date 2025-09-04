@@ -9,31 +9,31 @@
 
 *Connecting people with their lost belongings*
 
-🚀 **Live at**: [https://lostndfound.in](https://lostndfound.in)
+ **Live at**: [https://lostndfound.in](https://lostndfound.in)
 
 <img src="https://drive.google.com/file/d/17UaQ-7vy3WtGnpEAUphvqKr7c6iae30x/view?usp=sharing" alt="Lost&Found Platform" width="600">
 
 </div>
 
-## 📖 Project Description
+##  Project Description
 
 Lost&Found is a comprehensive platform designed to help people report lost items and connect with those who have found them. The application provides an intuitive interface for users to post detailed information about lost or found items, including images, location data, and contact information.
 
 Our mission is to create a community-driven solution that simplifies the process of reuniting people with their lost belongings, reducing waste and bringing joy to those who have lost something important.
 
-## ✨ Features
+##  Features
 
-- 📱 **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- 🖼️ **Image Upload**: Upload multiple images of lost/found items with preview selection
-- 🗺️ **Location Tracking**: Precise location reporting with map integration
-- 🔍 **Advanced Search**: Filter items by type, category, date, and location
-- 💬 **Contact System**: Secure communication between item finders and owners
-- 🔔 **Notifications**: Get alerted when potential matches are found
-- 🌐 **Multi-language Support**: Interface available in multiple languages
-- 🔒 **Secure Authentication**: User accounts with profile management
-- 📊 **Dashboard**: Track your reported items and their status
+-  **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+-  **Image Upload**: Upload multiple images of lost/found items with preview selection
+-  **Location Tracking**: Precise location reporting with map integration
+-  **Advanced Search**: Filter items by type, category, date, and location
+-  **Contact System**: Secure communication between item finders and owners
+-  **Notifications**: Get alerted when potential matches are found
+-  **Multi-language Support**: Interface available in multiple languages
+-  **Secure Authentication**: User accounts with profile management
+-  **Dashboard**: Track your reported items and their status
 
-## 🚀 How to Use
+##  How to Use
 
 ### For People Who Lost Items
 
@@ -53,7 +53,7 @@ Our mission is to create a community-driven solution that simplifies the process
 5. Submit your report
 6. Respond to inquiries from potential owners
 
-## 💻 Installation
+##  Installation
 
 ### Prerequisites
 
@@ -116,7 +116,7 @@ Our mission is to create a community-driven solution that simplifies the process
 - GitHub Actions for CI/CD
 - ESLint and Prettier for code quality
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 Lost&Found/
@@ -138,7 +138,7 @@ Lost&Found/
 └── README.md          # Documentation
 ```
 
-## 📸 Screenshots
+##  Screenshots
 
 *Replace these with actual screenshots of your application*
 
@@ -149,15 +149,15 @@ Lost&Found/
 </div>
 
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
-- 🤖 AI-powered matching system for lost and found items
-- 💰 Reward and karma points system for honest finders
-- 📱 Native mobile applications for iOS and Android
-- 🌍 Expanded geographical coverage with localized features
-- 🔄 Integration with local police and lost property offices
-- 📊 Advanced analytics for tracking recovery rates
-## 👨‍💻 Contributors
+-  AI-powered matching system for lost and found items
+-  Reward and karma points system for honest finders
+-  Native mobile applications for iOS and Android
+-  Expanded geographical coverage with localized features
+-  Integration with local police and lost property offices
+-  Advanced analytics for tracking recovery rates
+##  Contributors
 
 - [Waqar Yazdan Shaik](https://github.com/wqrzdn) – **Lead Creator & Maintainer**  
    
